@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-050421-B00D-CountingConsecutiveBlocksWithSmallLeastCommonMultiple",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "867fd6c4711843a8d85813cd9cfc6b11acc52c2cc8cfe0f2aa5518ea36353484",
+      "source": {
+        "revision": "4f414bcf894d5efed3225b5197dd20fa0ee64a9b",
+        "path": "README.md",
+        "sha256": "08cf6d658bb26207a964854b77ff62ccf4763e3992fef808bafd97135303dbe2",
+        "authors": [
+          "Paul Erdős",
+          "Endre Szemerédi"
+        ],
+        "locator": "Printed pages 47–48, definition of the counting function and equation (1).",
+        "prior_credit": "Erdős and Szemerédi proposed the conjecture. Their two estimates for triples are reported as equations (2) and (3) on printed page 48."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A=(a_i)_{i\\ge 1}$ be an infinite strictly increasing sequence of positive integers. Let $F(A,X,k)$ count the starting indices $i\\ge 1$ for which $\\operatorname{lcm}(a_i,a_{i+1},\\ldots,a_{i+k-1})<X$. The conjecture is that for each such sequence and every $\\varepsilon>0$, there is a positive integer $k$ such that\n$$F(A,X,k)<X^\\varepsilon$$\nfor every real $X>0$.",
+          "title": "Counting consecutive blocks with small least common multiple (Erdős Problem 873)",
+          "value": "The conjecture asks whether increasing the block length can make the counting function smaller than any prescribed positive power of the threshold."
+        },
+        "zh": {
+          "statement": "设 $A=(a_i)_{i\\ge 1}$ 是一个严格递增的无穷正整数序列。用 $F(A,X,k)$ 表示满足 $\\operatorname{lcm}(a_i,a_{i+1},\\ldots,a_{i+k-1})<X$ 的起始下标 $i\\ge 1$ 的个数。猜想是，对每个这样的序列和每个 $\\varepsilon>0$，都存在一个正整数 $k$，使得对每个实数 $X>0$ 都有\n$$F(A,X,k)<X^\\varepsilon.$$",
+          "title": "连续项最小公倍数低于阈值的计数上界（埃尔德什问题 873）",
+          "value": "形式化这个猜想可明确检验，增加连续项数能否让计数低于阈值的任意给定正幂。"
+        }
+      }
+    }
+  }
 }
