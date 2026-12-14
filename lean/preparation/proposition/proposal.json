@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=(a_i)_{i\\ge 1}$ be an infinite strictly increasing sequence of positive integers.",
+      "id": "sequence",
+      "lean_fragment": "∀ (a : ℕ → ℕ) (ε : ℝ), 0 < ε → 0 < a 0 → StrictMono a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "用 $F(A,X,k)$ 表示满足 $\\operatorname{lcm}(a_i,a_{i+1},\\ldots,a_{i+k-1})<X$ 的起始下标 $i\\ge 1$ 的个数。",
+      "id": "count",
+      "lean_fragment": "  fun a X k => {i : ℕ | (((Finset.range k).lcm (fun m => a (i + m)) : ℕ) : ℝ) < X}.encard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent $\\varepsilon$ and the threshold $X$ are real. The block length $k$ may depend on $A$ and $\\varepsilon$.",
+      "id": "exponent",
+      "lean_fragment": "∀ (a : ℕ → ℕ) (ε : ℝ), 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for each such sequence and every $\\varepsilon>0$, there is a positive integer $k$ such that",
+      "id": "block-length",
+      "lean_fragment": "∃ k : ℕ, ∀ X : ℝ, 0 < X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得对每个实数 $X>0$ 都有",
+      "id": "threshold",
+      "lean_fragment": "∀ X : ℝ, 0 < X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(A,X,k)<X^\\varepsilon$$\nfor every real $X>0$.",
+      "id": "strict-bound",
+      "lean_fragment": "(F a X k : EReal) < (X ^ ε).toEReal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e052faec7ea05cf2c1075e24769c1a978a8841a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target states the main conjecture as a single proposition. A uniform choice of block length for each sequence and exponent would prove it. A sequence and positive exponent for which every block length fails would refute it.",
+      "credit": "Paul Erdős and Endre Szemerédi proposed the conjecture. Erdős recorded it and their two triple estimates on pages 47 and 48 of his 1992 paper. Kenta Kitamura gave a formal refutation of the separate eventual lower bound question for triples.",
+      "motivation": "The problem asks how rare small least common multiples of consecutive terms can be made by lengthening the blocks of an arbitrary increasing sequence. The reported upper and lower estimates for triples show why the choice of length matters.",
+      "statement": "Let $A=(a_i)_{i\\ge 1}$ be an infinite strictly increasing sequence of positive integers. Let $F(A,X,k)$ count the starting indices $i\\ge 1$ for which $\\operatorname{lcm}(a_i,a_{i+1},\\ldots,a_{i+k-1})<X$. The conjecture is that for each such sequence and every $\\varepsilon>0$, there is a positive integer $k$ such that\n$$F(A,X,k)<X^\\varepsilon$$\nfor every real $X>0$.",
+      "title": "Counting consecutive blocks with small least common multiple (Erdős Problem 873)"
+    },
+    "zh": {
+      "contribution": "本站把主猜想写成一个可证可否证的 Lean 命题。对每个序列与正指数给出统一块长，即可证明它。给出一个允许序列和一个正指数，并让每个块长都在某个阈值失败，即可否证它。",
+      "credit": "保罗·埃尔德什与恩德雷·塞迈雷迪提出主猜想。埃尔德什在一九九二年论文印本第四十七至四十八页记录了主猜想及两条三项估计。Kenta Kitamura 形式化否证了三项最终下界的独立补问。",
+      "motivation": "原问考察能否通过加长连续区段，让任意严格递增正整数序列中最小公倍数低于阈值的起点数，低于阈值的任意给定正幂。原文报告的三项上下界说明块长为何重要。",
+      "statement": "设 $A=(a_i)_{i\\ge 1}$ 是一个严格递增的无穷正整数序列。用 $F(A,X,k)$ 表示满足 $\\operatorname{lcm}(a_i,a_{i+1},\\ldots,a_{i+k-1})<X$ 的起始下标 $i\\ge 1$ 的个数。猜想是，对每个这样的序列和每个 $\\varepsilon>0$，都存在一个正整数 $k$，使得对每个实数 $X>0$ 都有\n$$F(A,X,k)<X^\\varepsilon.$$",
+      "title": "连续项最小公倍数低于阈值的计数上界（埃尔德什问题 873）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-050421-B00D-CountingConsecutiveBlocksWithSmallLeastCommonMultiple",
+  "review_scope": {
+    "boundary_cases": "零长块的最小公倍数为一，X=2 时所有起点都进入集合。正长块的最小公倍数为正，X 至多为一时计数为零。块的最小公倍数恰等于 X 时该块不进入计数，计数恰等于右侧实幂时上界失败。",
+    "correspondence": {
+      "conclusion": "每个允许的序列和正指数都可选出一个块长，使全部正实阈值 X 下的计数严格小于 X 的该实指数幂。",
+      "correspondence": "Lean 下标 i 与题面下标 i+1 一一对应。有限的扩展自然基数嵌入 EReal 后就是该自然计数，右侧是有限实幂的 EReal 嵌入，严格不等式与式（1）相同。",
+      "definitions": "对每个起点枚举偏移零至 k 减一，在自然数中求块的最小公倍数，然后嵌入实数并与 X 比较。Set.encard 对由此得到的起点集合计数。",
+      "hypotheses": "序列在所有自然数下标有定义并严格递增，首项为正。指数是任意正实数，阈值是任意正实数。自然数块长若为零，会在 X=2 处失败，故见证必为正。",
+      "reviewer": "site-review-yikVKctUfvawkyJAwZAczEV07rECvXkLWV4ykCSZs0Y",
+      "scope": "目标取式（1）的肯定命题。否定方向需要一个允许的序列和一个正指数，使每个正块长都存在一个正实阈值反例。式（2）、式（3）及末句补问的块长固定为三。",
+      "source_statement": "Erdős 的 1992 年论文印本第 47 页末定义 F，第 48 页式（1）给出 Erdős 与 Szemerédi 的猜想。固定 Formal Conjectures 的 Erdos873.erdos_873 把序列与正实阈值域完整展开。 https://hal.science/hal-01108666v1/document#page=15 https://hal.science/hal-01108666v1/document#page=16"
+    },
+    "dependencies": "冻结文件从 Mathlib 使用 StrictMono、Finset.range、自然数 Finset.lcm、Set.encard、ENat 到 EReal 的嵌入及实数幂。Formal Conjectures 的固定声明用于语义比对。题仓 CI 负责目标 elaboration 和后续证明验证。",
+    "domains": "印本写 sequence of integers 并列出严格递增关系。按现代索引的自然数表述及固定声明的首项正性解释为正整数序列，指数和阈值依固定声明取实数。若把原式解释为只要求充分大的阈值，可加长块以得到全部正实阈值的形式。",
+    "nonvacuity": "a i=i+1 和 ε=1/2 满足假设。对任何正块长，当 X 超过首块的最小公倍数时至少计得一个起点。由于块的最小公倍数至少为 a i，而 a i 至少为 i+1，固定有限 X 时合格起点总是有限。",
+    "preparer": "site-publication-2e052faec7ea05cf2c1075e24769c1a978a8841a",
+    "reviewer": "site-review-yikVKctUfvawkyJAwZAczEV07rECvXkLWV4ykCSZs0Y",
+    "source_sha256": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722",
+    "target_digest": "707dc82766ea4a3361f236a7435a259feecb603179a3ece2566b13c758facdf4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Endre Szemerédi"
+    ],
+    "locator": "Printed pages 47–48, definition of the counting function and equation (1).",
+    "path": "README.md",
+    "prior_credit": "Erdős and Szemerédi proposed the conjecture. Their two estimates for triples are reported as equations (2) and (3) on printed page 48.",
+    "revision": "2e052faec7ea05cf2c1075e24769c1a978a8841a",
+    "sha256": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722"
+  },
+  "source_digest": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722",
+  "sources": {
+    "README.md": {
+      "sha256": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet F : (ℕ → ℕ) → ℝ → ℕ → ENat :=\n  fun a X k => {i : ℕ | (((Finset.range k).lcm (fun m => a (i + m)) : ℕ) : ℝ) < X}.encard\n∀ (a : ℕ → ℕ) (ε : ℝ), 0 < ε → 0 < a 0 → StrictMono a →\n  ∃ k : ℕ, ∀ X : ℝ, 0 < X → (F a X k : EReal) < (X ^ ε).toEReal\n)\n",
+    "state": "preparing",
+    "target_digest": "707dc82766ea4a3361f236a7435a259feecb603179a3ece2566b13c758facdf4"
+  },
+  "target_id": "proposition"
+}

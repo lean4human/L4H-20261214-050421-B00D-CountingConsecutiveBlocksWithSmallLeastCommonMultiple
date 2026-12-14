@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许首项为一。若容许首项为零，任意正块长的首个块可因零项使最小公倍数为零，在 X=1/2 处破坏所求上界。",
+      "clause": "sequence",
+      "conclusion": "对每个满足条件的序列，都要为其各个正指数找到可统一比较全部正阈值的块长。",
+      "definitions": "StrictMono a 表示所有 i<j 都有 a i<a j。Lean 的 a i 对应题面所写的第 i+1 项。",
+      "dependencies": "0 < a 0 与 StrictMono 联合推出每项为正及逐项下界。二者还用于证明正块长下起点集合有限。",
+      "hypotheses": "首项 a 0 为正，严格递增蕴含 a i 至少为 i+1，恰实现题面中的每项皆为正。",
+      "nonvacuity": "取 a i=i+1 即可同时满足严格递增和首项正性。任意有限首项大小也不会限制所量化的序列为某个固定实例。",
+      "quantifiers": "a 在最外层对每个自然数到自然数的全域函数量化，其索引从零起且没有末项，对应一基的无穷序列。",
+      "scope_and_credit": "第 47 页的递增整数序列出自 Erdős 与 Szemerédi 的共同题段，正性由现代索引和固定 Erdos873.erdos_873 展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取序列前缀 1,2,3,6，长度二时块 (2,3) 和 (3,6) 的最小公倍数同为六。在 X=7 时计作两个起点，在 X=6 时两个起点均排除。",
+      "clause": "count",
+      "conclusion": "当且仅当连续 k 项的最小公倍数严格低于实数阈值 X，起点 i 对 F 贡献一次。",
+      "definitions": "Finset.range k 表示连续偏移。内层 ℕ 标注明确用自然数最小公倍数，外层 ℝ 标注明确把结果转为实数。encard 计算起点集合的扩展基数。",
+      "dependencies": "Finset.range、自然数的 Finset.lcm、自然数到实数的保序嵌入与 Set.encard 共同实现该函数。固定的 F 定义用于比对。",
+      "hypotheses": "StrictMono 和首项正性保证每个被取的块项为正。k>0 时首项是块的一项，能整除正的块最小公倍数。",
+      "nonvacuity": "对 a i=i+1，k=2 且 X=3 时首块合格，下一块的最小公倍数为六故排除。一般合格起点满足 i+1<X，所以有限。",
+      "quantifiers": "对给定 a、X、k 形成一个集合，集合遍历全体自然数起点 i，块内偏移 m 只取零至 k−1。",
+      "scope_and_credit": "计数定义来自第 47 页末并续至第 48 页首。该定义适用于任意块长，Kenta Kitamura 的有限前缀计数桥接专门处理 k=3。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε=0 在前件被排除。ε=1/2 时式（2）配合加长块可给出见证。ε=1/3 时式（2）的对数因子无法吸收到同指数的严格上界中。",
+      "clause": "exponent",
+      "conclusion": "只要 ε>0，必须给出一个统一块长，使每个正实阈值下的计数都严格低于 X 的 ε 次幂。",
+      "definitions": "指数属于 ℝ，右侧 X ^ ε 选用实数指数幂。X 为正时该值是有限且严格为正的实数。",
+      "dependencies": "Lean 对 ε 和 X 分别给出 ℝ 标注，正性保证所用实幂按正底数解释，不需要限制阈值或指数为整数。",
+      "hypotheses": "严格条件 0<ε 排除零和负指数，容许任意小的正实指数，包括非整数和无理数。",
+      "nonvacuity": "例如 ε=1/2 与序列 a i=i+1 共同通过前件，因此外层全称确实要求处理实际输入。",
+      "quantifiers": "ε 与序列一样位于存在块长的量词之前，对每个实数 ε 判断其正性，允许见证随 ε 改变。",
+      "scope_and_credit": "第 48 页式（1）明确写任意正 ε。式（2）的固定指数三分之一附带对数因子，是作者另外报告的三项估计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时取 X=2，起点集合是全体自然数，扩展基数为无穷，无法严格小于有限的 2 的 ε 次幂。",
+      "clause": "block-length",
+      "conclusion": "每对允许的 a、ε 只需一个正块长对所有正阈值成立，无需为所有序列和指数提供同一个块长。",
+      "definitions": "k 是每个窗口包含的项数，Finset.range k 有 k 个连续偏移，从固定起点 i 取到 i+k−1。",
+      "dependencies": "Mathlib 的空集合最小公倍数等于一与无限自然数集合的扩展基数，保证自然数见证域等价于正自然数见证域。",
+      "hypotheses": "题面要求正整数块长。Lean 的自然数量词包括零，但空块的最小公倍数为一，故 0 永远不是有效见证。",
+      "nonvacuity": "k=1 时 F 计数小于 X 的序列项，反映 a 的实际增长。k=0 的排除确保量词无法通过空块取巧。",
+      "quantifiers": "存在自然数 k 位于 a、ε 及其假设之后，位于全部 X 之前，所以每对 a、ε 只需选择一个可跨阈值使用的见证。",
+      "scope_and_credit": "式（1）留下可选择的块长，式（2）和式（3）以及第 48 页末句均固定三项，见证条件与主猜想不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=1 时正长块计数为零。精确等于最小公倍数的窗口在该阈值处排除，阈值略高便可进入。",
+      "clause": "threshold",
+      "conclusion": "选定块长后比较须对每个正实阈值成立。只验某个阈值或只验固定块长的若干阈值都无法给出见证。",
+      "definitions": "X 直接与自然数最小公倍数的实数嵌入作严格比较，并作为右侧实幂的底数。",
+      "dependencies": "若从最终成立的版本出发，扩大 k 使每块末项至少达旧阈值下限。旧阈值以上因整除关系计数不增，以下计数为零。",
+      "hypotheses": "唯一阈值前件是 0<X。严格递增正整数序列及块长正性保证所有块的最小公倍数至少为一。",
+      "nonvacuity": "a i=i+1、k=2 时，首块最小公倍数为二。在 X=2 时首块排除，X=5/2 时首块合格。",
+      "quantifiers": "阈值 X 在存在块长之后，对每个正实数全称量化。同一个 k 必须服务于小阈值、非整数阈值及任意大阈值。",
+      "scope_and_credit": "固定 Erdos873.erdos_873 明列全部正实数阈值。第 48 页末句的充分大阈值条件服务于三项下界补问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相等时目标中的严格上界失败。X=1 时正长块计数零而右侧为一。零长块在 X=2 时必失败。",
+      "clause": "strict-bound",
+      "conclusion": "冻结式的正向结论是 F 严格小于 X 的 ε 次幂。否证要求该同一计数大于等于该幂，且对所有允许块长取得反例。",
+      "definitions": "F 返回 ENat，正长度和有限实阈值保证其有限。左侧和右侧都嵌入 EReal，右侧取正底数的实指数幂。",
+      "dependencies": "有限计数的 EReal 嵌入保留自然数数值，实数的 toEReal 保留实幂数值及顺序，故目标的比较与题面一致。",
+      "hypotheses": "跨阈值比较沿用正指数、正阈值、严格递增及首项为正四个前件，且见证由空块边界推出为正。",
+      "nonvacuity": "在允许序列 a i=i+1 中，k=1、X=4 时 F=3，ε=1/2 的右侧为二。这个具体输入说明比较能够失败并需要选择块长。",
+      "quantifiers": "肯定命题按照每个 a、每个正 ε、存在 k、每个正 X 的次序。否定命题给出一个允许的 a 和正 ε，并让每个 k 都有反例 X。",
+      "scope_and_credit": "Erdős 与 Szemerédi 的式（1）采用严格上界。Kitamura 给出的是任意大尺度上三项计数低于某对数下界的阈值，数学结论对应独立补问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "027e220212ef8de9b4873437d91c3ade13d1491a0fbdd4b1c2453c4697700188",
+  "repository": "lean4human/L4H-20261214-050421-B00D-CountingConsecutiveBlocksWithSmallLeastCommonMultiple",
+  "reviewer_operation": "site-review-yikVKctUfvawkyJAwZAczEV07rECvXkLWV4ykCSZs0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 47 页末题段用相邻各项的最小公倍数严格低于 X 定义 F，第 48 页式（1）问给定任意正指数能否选择块长。冻结声明逐项保留严格递增正整数序列、起点计数、指数、单一见证块长、阈值全称及严格上界。固定 Erdos873.erdos_873 补全印本省略的域。若原式按充分大的 X 解读，设下限为 M，把正见证块长加到至少 max(k,1,⌈M⌉)。较长块的最小公倍数是较短块的正倍数，大阈值下计数至多原计数，小阈值下较长块末项至少 M，计数归零。反向直接由全部 X 推出最终成立。式（2）、式（3）和末句处理三项的不同比较与量词，独立于式（1）的完整准入。 https://hal.science/hal-01108666v1/document#page=15 https://hal.science/hal-01108666v1/document#page=16",
+  "source_digest": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722",
+  "target_id": "proposition"
+}
