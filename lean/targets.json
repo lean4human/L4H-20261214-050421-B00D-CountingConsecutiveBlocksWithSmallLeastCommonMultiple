@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "707dc82766ea4a3361f236a7435a259feecb603179a3ece2566b13c758facdf4",
-      "source": {
-        "revision": "2e052faec7ea05cf2c1075e24769c1a978a8841a",
-        "path": "README.md",
-        "sha256": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722",
-        "authors": [
-          "Paul Erdős",
-          "Endre Szemerédi"
-        ],
-        "locator": "Printed pages 47–48, definition of the counting function and equation (1).",
-        "prior_credit": "Erdős and Szemerédi proposed the conjecture. Their two estimates for triples are reported as equations (2) and (3) on printed page 48."
-      },
       "reading": {
         "en": {
           "statement": "Let $A=(a_i)_{i\\ge 1}$ be an infinite strictly increasing sequence of positive integers. Let $F(A,X,k)$ count the starting indices $i\\ge 1$ for which $\\operatorname{lcm}(a_i,a_{i+1},\\ldots,a_{i+k-1})<X$. The conjecture is that for each such sequence and every $\\varepsilon>0$, there is a positive integer $k$ such that\n$$F(A,X,k)<X^\\varepsilon$$\nfor every real $X>0$.",
@@ -36,7 +23,44 @@
           "title": "连续项最小公倍数低于阈值的计数上界（埃尔德什问题 873）",
           "value": "形式化这个猜想可明确检验，增加连续项数能否让计数低于阈值的任意给定正幂。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零长块的最小公倍数为一，X=2 时所有起点都进入集合。正长块的最小公倍数为正，X 至多为一时计数为零。块的最小公倍数恰等于 X 时该块不进入计数，计数恰等于右侧实幂时上界失败。",
+        "correspondence": {
+          "conclusion": "每个允许的序列和正指数都可选出一个块长，使全部正实阈值 X 下的计数严格小于 X 的该实指数幂。",
+          "correspondence": "Lean 下标 i 与题面下标 i+1 一一对应。有限的扩展自然基数嵌入 EReal 后就是该自然计数，右侧是有限实幂的 EReal 嵌入，严格不等式与式（1）相同。",
+          "definitions": "对每个起点枚举偏移零至 k 减一，在自然数中求块的最小公倍数，然后嵌入实数并与 X 比较。Set.encard 对由此得到的起点集合计数。",
+          "hypotheses": "序列在所有自然数下标有定义并严格递增，首项为正。指数是任意正实数，阈值是任意正实数。自然数块长若为零，会在 X=2 处失败，故见证必为正。",
+          "reviewer": "site-review-yikVKctUfvawkyJAwZAczEV07rECvXkLWV4ykCSZs0Y",
+          "scope": "目标取式（1）的肯定命题。否定方向需要一个允许的序列和一个正指数，使每个正块长都存在一个正实阈值反例。式（2）、式（3）及末句补问的块长固定为三。",
+          "source_statement": "Erdős 的 1992 年论文印本第 47 页末定义 F，第 48 页式（1）给出 Erdős 与 Szemerédi 的猜想。固定 Formal Conjectures 的 Erdos873.erdos_873 把序列与正实阈值域完整展开。 https://hal.science/hal-01108666v1/document#page=15 https://hal.science/hal-01108666v1/document#page=16"
+        },
+        "dependencies": "冻结文件从 Mathlib 使用 StrictMono、Finset.range、自然数 Finset.lcm、Set.encard、ENat 到 EReal 的嵌入及实数幂。Formal Conjectures 的固定声明用于语义比对。题仓 CI 负责目标 elaboration 和后续证明验证。",
+        "domains": "印本写 sequence of integers 并列出严格递增关系。按现代索引的自然数表述及固定声明的首项正性解释为正整数序列，指数和阈值依固定声明取实数。若把原式解释为只要求充分大的阈值，可加长块以得到全部正实阈值的形式。",
+        "evidence": {
+          "audit_sha256": "b231daa77ab395c71eb294ef1a72d63fde356ef48c0766e497cc550e99dd8942",
+          "owner_pull_request": 1,
+          "proposal_sha256": "027e220212ef8de9b4873437d91c3ade13d1491a0fbdd4b1c2453c4697700188"
+        },
+        "nonvacuity": "a i=i+1 和 ε=1/2 满足假设。对任何正块长，当 X 超过首块的最小公倍数时至少计得一个起点。由于块的最小公倍数至少为 a i，而 a i 至少为 i+1，固定有限 X 时合格起点总是有限。",
+        "preparer": "site-publication-2e052faec7ea05cf2c1075e24769c1a978a8841a",
+        "reviewer": "site-review-yikVKctUfvawkyJAwZAczEV07rECvXkLWV4ykCSZs0Y",
+        "source_sha256": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722",
+        "target_digest": "707dc82766ea4a3361f236a7435a259feecb603179a3ece2566b13c758facdf4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Endre Szemerédi"
+        ],
+        "locator": "Printed pages 47–48, definition of the counting function and equation (1).",
+        "path": "README.md",
+        "prior_credit": "Erdős and Szemerédi proposed the conjecture. Their two estimates for triples are reported as equations (2) and (3) on printed page 48.",
+        "revision": "2e052faec7ea05cf2c1075e24769c1a978a8841a",
+        "sha256": "20bfe82d1f25d1259a23cace7cd462dda65b8f780facd377e63eac57949b1722"
+      },
+      "state": "ready",
+      "target_digest": "707dc82766ea4a3361f236a7435a259feecb603179a3ece2566b13c758facdf4"
     }
   }
 }
