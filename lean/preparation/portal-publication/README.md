@@ -30,7 +30,7 @@ Location: Printed pages 47–48, definition of the counting function and equatio
 
 Erdős and Szemerédi proposed the conjecture. Their two estimates for triples are reported as equations (2) and (3) on printed page 48.
 
-Previous manuscript commit: `4f414bcf894d5efed3225b5197dd20fa0ee64a9b`
+Previous manuscript commit: `c4ada83339b00365a1c7806c0c33223c45920ae7`
 
 ## 中文题名
 
